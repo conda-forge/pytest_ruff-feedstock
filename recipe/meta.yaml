@@ -1,10 +1,9 @@
 {% set name = "pytest_ruff" %}
-{% set python_min = "3.8" %}
 {% set version = "0.6" %}
 
 package:
   name: {{ name|lower }}
-  version: {{ version }}
+  version: "{{ version }}"
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
@@ -17,20 +16,20 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
-    - poetry-core
-    - poetry-dynamic-versioning
+    - python
+    - poetry-core >=2.2,<3
+    - poetry-dynamic-versioning >=1,<2
     - pip
   run:
-    - python >={{ python_min }}
-    - pytest >=5
-    - ruff >=0.0.242
+    - python >=3.10
+    - pytest >=7.0.0
+    - ruff >=0.5.2
 
 test:
   imports:
     - pytest_ruff
   requires:
-    - python {{ python_min }}
+    - python
     - pip
   commands:
     - pip check
