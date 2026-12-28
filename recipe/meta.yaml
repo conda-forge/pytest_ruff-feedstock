@@ -23,7 +23,7 @@ requirements:
   run:
     - python >=3.10
     - pytest >=7.0.0
-    - ruff >=0.5.2
+    - python-ruff >=0.5.2
 
 test:
   imports:
