@@ -1,14 +1,13 @@
 {% set name = "pytest_ruff" %}
-{% set python_min = "3.8" %}
-{% set version = "0.5" %}
+{% set version = "0.6" %}
 
 package:
   name: {{ name|lower }}
-  version: {{ version }}
+  version: "{{ version }}"
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: f611c780fc2b9b8d7041fa0e7589f0a9f352b288d0cfc330881101b35d382063
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 549f6a864e83d934bd768e8b20943a841143a6376b7f2ca765dab9ad00a074c3
 
 build:
   noarch: python
@@ -17,20 +16,20 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
-    - poetry-core
-    - poetry-dynamic-versioning
+    - python
+    - poetry-core >=2.2,<3
+    - poetry-dynamic-versioning >=1,<2
     - pip
   run:
-    - python >={{ python_min }}
-    - pytest >=5
-    - ruff >=0.0.242
+    - python >=3.10
+    - pytest >=7.0.0
+    - python-ruff >=0.5.2
 
 test:
   imports:
     - pytest_ruff
   requires:
-    - python {{ python_min }}
+    - python
     - pip
   commands:
     - pip check
