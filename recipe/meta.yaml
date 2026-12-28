@@ -1,14 +1,14 @@
 {% set name = "pytest_ruff" %}
 {% set python_min = "3.8" %}
-{% set version = "0.5" %}
+{% set version = "0.6" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: f611c780fc2b9b8d7041fa0e7589f0a9f352b288d0cfc330881101b35d382063
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 549f6a864e83d934bd768e8b20943a841143a6376b7f2ca765dab9ad00a074c3
 
 build:
   noarch: python
